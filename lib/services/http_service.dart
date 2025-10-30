@@ -37,7 +37,7 @@ Future<void> fetchAndSaveProducts(String nomenclNum) async {
           .toList();
 
       // Сохраняем в SQLite
-      await ProductRepository().saveProducts(items);
+      await ProductRepository().saveProducts(items, nomenclNum);
     } else {
       throw Exception('Некорректный формат данных от API');
     }

@@ -15,20 +15,32 @@ class ProductRepository {
     _controller.add(data.map((e) => ProductItemDb.fromMap(e)).toList());
   }
 
-  Future<void> saveProducts(List<ProductItem> items) async {
+  Future<void> saveProducts(List<ProductItem> items, String invoiceNumber) async {
     final db = await DB.instance();
-    await db.delete('product_items');
 
     for (var e in items) {
-      await db.insert('product_items', e.toDbModel().toMap());
+      if(!await exist(e.toDbModel(invoiceNumber))){
+        await db.insert('product_items', e.toDbModel(invoiceNumber).toMap());
+      }
     }
-
     await _notify();
   }
 
-  Future<List<ProductItemDb>> getProducts() async {
+  static Future<bool> exist(ProductItemDb product) async {
     final db = await DB.instance();
-    final data = await db.query('product_items');
+    
+    final result = await db.query(
+        'product_items',
+        where: 'product = ?',
+        whereArgs: [product.product]
+    );
+
+    return result.isNotEmpty;
+  }
+
+  Future<List<ProductItemDb>> getProducts(String invoiceNumber) async {
+    final db = await DB.instance();
+    final data = await db.query('product_items', where: 'invoiceNumber = ?', whereArgs: [invoiceNumber]);
     return data.map((e) => ProductItemDb.fromMap(e)).toList();
   }
 

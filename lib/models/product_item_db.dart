@@ -4,6 +4,7 @@ class ProductItemDb {
   int count;
   String barcode;
   int scannedCount;
+  String invoiceNumber;
 
   ProductItemDb({
     this.id,
@@ -11,6 +12,7 @@ class ProductItemDb {
     required this.count,
     required this.barcode,
     this.scannedCount = 0,
+    this.invoiceNumber = ''
   });
 
   factory ProductItemDb.fromMap(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class ProductItemDb {
       count: json['count'],
       barcode: json['barcode'],
       scannedCount: json['scannedCount'],
+      invoiceNumber: json['invoiceNumber'],
     );
   }
 
@@ -29,6 +32,7 @@ class ProductItemDb {
       'count': count,
       'barcode': barcode,
       'scannedCount': scannedCount,
+      'invoiceNumber': invoiceNumber,
     };
   }
 }

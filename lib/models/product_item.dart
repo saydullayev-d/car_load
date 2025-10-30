@@ -16,6 +16,8 @@ class ProductItem {
       barcode: json['barcode'] ?? '',
     );
   }
+
+
 }
 
 class ProductResponse {

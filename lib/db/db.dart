@@ -13,17 +13,25 @@ class DB {
     _db = await openDatabase(
       path,
       version: 1,
-      onCreate: (db, _) async {
-        await db.execute('''
-        CREATE TABLE product_items (
-          id INTEGER PRIMARY KEY AUTOINCREMENT,
-          product TEXT NOT NULL,
-          count INTEGER NOT NULL,
-          barcode TEXT NOT NULL,
-          scannedCount INTEGER NOT NULL
-        )
-        ''');
-      },
+        onCreate: (db, _) async {
+          await db.execute('''
+            CREATE TABLE IF NOT EXISTS product_items (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              product TEXT NOT NULL,
+              count INTEGER NOT NULL,
+              barcode TEXT NOT NULL,
+              scannedCount INTEGER NOT NULL,
+              invoiceNumber TEXT NOT NULL
+            )
+            ''');
+
+                    await db.execute('''
+            CREATE TABLE IF NOT EXISTS invoices (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              invoiceNumber TEXT NOT NULL
+            )
+            ''');
+        }
     );
 
     return _db!;
